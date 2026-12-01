@@ -1,0 +1,98 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>K-pop | NEBULA</title>
+  <link rel="stylesheet" href="kpop.css">
+</head>
+
+<body>
+
+<header>
+  <h1>NEBULA</h1>
+  <p>Seu universo de K-pop</p>
+</header>
+
+<main>
+  <a href="index.html">← Voltar ao início</a>
+
+  <h2>Explore o K-pop</h2>
+
+  <nav>
+    <button id="abaGrupos">Grupos</button>
+    <button id="abaInformacoes">Informações</button>
+  </nav>
+
+  <section id="paginaGrupos">
+    <h2>Pesquisar grupo</h2>
+
+    <input
+      type="search"
+      id="pesquisaGrupo"
+      placeholder="Digite o nome de um grupo..."
+    >
+
+    <h2>Grupos populares</h2>
+
+    <div id="listaGrupos">
+      <button class="grupo" data-grupo="Stray Kids">Stray Kids</button>
+      <button class="grupo" data-grupo="TWICE">TWICE</button>
+      <button class="grupo" data-grupo="BLACKPINK">BLACKPINK</button>
+      <button class="grupo" data-grupo="IVE">IVE</button>
+      <button class="grupo" data-grupo="ILLIT">ILLIT</button>
+      <button class="grupo" data-grupo="BABYMONSTER">BABYMONSTER</button>
+      <button class="grupo" data-grupo="BTS">BTS</button>
+      <button class="grupo" data-grupo="SEVENTEEN">SEVENTEEN</button>
+      <button class="grupo" data-grupo="ATEEZ">ATEEZ</button>
+      <button class="grupo" data-grupo="TXT">TXT</button>
+      <button class="grupo" data-grupo="ENHYPEN">ENHYPEN</button>
+      <button class="grupo" data-grupo="LE SSERAFIM">LE SSERAFIM</button>
+      <button class="grupo" data-grupo="aespa">aespa</button>
+      <button class="grupo" data-grupo="NMIXX">NMIXX</button>
+      <button class="grupo" data-grupo="Red Velvet">Red Velvet</button>
+      <button class="grupo" data-grupo="ITZY">ITZY</button>
+      <button class="grupo" data-grupo="NCT">NCT</button>
+      <button class="grupo" data-grupo="EXO">EXO</button>
+      <button class="grupo" data-grupo="SHINee">SHINee</button>
+      <button class="grupo" data-grupo="MAMAMOO">MAMAMOO</button>
+    </div>
+
+    <p id="nenhumGrupo" hidden>Nenhum grupo encontrado.</p>
+
+    <article id="detalhesGrupo" hidden>
+      <h2 id="nomeGrupo"></h2>
+      <p id="historiaGrupo"></p>
+      <h3>Integrantes</h3>
+      <div id="integrantesGrupo"></div>
+    </article>
+  </section>
+
+  <section id="paginaInformacoes" hidden>
+    <h2>O que é K-pop?</h2>
+    <p>
+      K-pop é a música popular da Coreia do Sul.
+      Ela reúne diferentes estilos musicais, dança,
+      performances e grupos de artistas.
+    </p>
+
+    <h2>Quando surgiu?</h2>
+    <p>
+      A música popular coreana tem uma longa história.
+      O K-pop moderno começou a se desenvolver especialmente
+      nos anos 1990, com grupos como Seo Taiji and Boys.
+    </p>
+
+    <h2>Gerações do K-pop</h2>
+    <p>
+      Os fãs costumam dividir a história do K-pop em
+      diferentes gerações, desde os grupos pioneiros
+      até os artistas atuais.
+    </p>
+  </section>
+</main>
+
+<script src="kpop.js"></script>
+</body>
+</html>
