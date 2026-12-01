@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Fanfic | NEBULA</title>
+
+  <link rel="stylesheet" href="fanfic.css">
+</head>
+
+<body>
+
+  <header>
+    <h1>NEBULA</h1>
+    <p>Seu universo de histórias</p>
+  </header>
+
+  <main>
+    <a href="index.html">Voltar ao início</a>
+
+    <h2>Área de Fanfic</h2>
+
+    <button id="btnCriar">Criar fanfic</button>
+    <button id="btnNebula">Criar com IA — Nebula</button>
+
+    <section id="areaCriar" hidden>
+      <h2>Nova fanfic</h2>
+      <input id="titulo" placeholder="Título da fanfic">
+      <textarea id="historia" placeholder="Comece sua história..."></textarea>
+    </section>
+
+    <section id="areaNebula" hidden>
+      <h2>Converse com Nebula</h2>
+      <textarea id="ideia" placeholder="Conte sua ideia para a Nebula..."></textarea>
+      <button id="btnEnviar">Enviar ideia</button>
+      <div id="respostaNebula"></div>
+    </section>
+  </main>
+
+  <script src="fanfic.js"></script>
+</body>
+</html>
