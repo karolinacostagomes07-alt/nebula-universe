@@ -1,0 +1,1175 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NEBULA | Biblioteca de Jogos</title>
+
+<style>
+:root {
+  --bg: #100d20;
+  --panel: #1b1630;
+  --purple: #a78bfa;
+  --pink: #f0abfc;
+  --blue: #8bd5ff;
+  --text: #f5f0ff;
+  --muted: #b9afcf;
+  --good: #86efac;
+  --bad: #fda4af;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  color: var(--text);
+  background:
+    radial-gradient(circle at top left, #35205c, transparent 35%),
+    radial-gradient(circle at bottom right, #182b55, transparent 35%),
+    var(--bg);
+  font-family: Arial, Helvetica, sans-serif;
+  min-height: 100vh;
+}
+
+header {
+  text-align: center;
+  padding: 30px 16px 20px;
+}
+
+.logo {
+  color: var(--pink);
+  letter-spacing: 5px;
+  font-size: 13px;
+  font-weight: bold;
+}
+
+h1 {
+  margin: 10px 0;
+  font-size: clamp(28px, 7vw, 44px);
+  background: linear-gradient(90deg, var(--pink), var(--blue));
+  -webkit-background-clip: text;
+  color: transparent;
+}
+
+header p {
+  color: var(--muted);
+  max-width: 600px;
+  margin: auto;
+  line-height: 1.5;
+}
+
+.container {
+  width: min(100% - 24px, 1000px);
+  margin: auto;
+  padding-bottom: 40px;
+}
+
+.home-link {
+  display: inline-block;
+  color: var(--blue);
+  text-decoration: none;
+  margin: 8px 0 18px;
+  font-weight: bold;
+}
+
+.section-title {
+  font-size: 20px;
+  margin: 20px 0 12px;
+}
+
+.categories {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.category {
+  border: 1px solid #594a7c;
+  color: var(--text);
+  background: #211a39;
+  border-radius: 20px;
+  padding: 10px 14px;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+.category.active,
+.category:hover {
+  background: var(--purple);
+  color: #160e28;
+}
+
+.game-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+  gap: 12px;
+}
+
+.game-card {
+  background: linear-gradient(145deg, #261d42, #171329);
+  border: 1px solid #493b6a;
+  border-radius: 18px;
+  padding: 16px;
+  min-height: 130px;
+  cursor: pointer;
+  text-align: left;
+  color: var(--text);
+}
+
+.game-card:hover {
+  border-color: var(--pink);
+  transform: translateY(-2px);
+}
+
+.game-icon {
+  font-size: 28px;
+  display: block;
+  margin-bottom: 10px;
+}
+
+.game-card strong {
+  display: block;
+  margin-bottom: 6px;
+}
+
+.game-card small {
+  color: var(--muted);
+  line-height: 1.4;
+}
+
+.panel {
+  display: none;
+  margin-top: 20px;
+  background: rgba(27, 22, 48, .96);
+  border: 1px solid #514273;
+  border-radius: 22px;
+  padding: 18px;
+}
+
+.panel.show {
+  display: block;
+}
+
+.panel-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.panel-head h2 {
+  margin: 0;
+  font-size: 21px;
+}
+
+.close-btn {
+  background: #382b55;
+  color: white;
+  border: 0;
+  border-radius: 12px;
+  padding: 9px 12px;
+  cursor: pointer;
+}
+
+.progress {
+  height: 8px;
+  background: #34294e;
+  border-radius: 10px;
+  overflow: hidden;
+  margin: 12px 0;
+}
+
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--pink), var(--blue));
+}
+
+.quiz-image {
+  display: block;
+  width: 100%;
+  max-width: 300px;
+  height: 190px;
+  object-fit: contain;
+  background: #100d20;
+  border: 1px solid #514273;
+  border-radius: 16px;
+  margin: 14px auto;
+}
+
+.question {
+  font-size: 19px;
+  line-height: 1.5;
+  text-align: center;
+  margin: 14px 0;
+}
+
+.answers {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.answer {
+  background: #29213f;
+  color: var(--text);
+  border: 1px solid #514273;
+  border-radius: 14px;
+  padding: 13px 10px;
+  cursor: pointer;
+  font-size: 15px;
+  min-height: 48px;
+}
+
+.answer.correct {
+  background: #16452f;
+  border-color: var(--good);
+}
+
+.answer.wrong {
+  background: #522435;
+  border-color: var(--bad);
+}
+
+.answer:disabled {
+  cursor: default;
+}
+
+.feedback {
+  text-align: center;
+  min-height: 25px;
+  margin: 14px 0;
+  color: var(--muted);
+  line-height: 1.5;
+}
+
+.feedback.good {
+  color: var(--good);
+}
+
+.feedback.bad {
+  color: var(--bad);
+}
+
+.main-btn {
+  display: block;
+  width: 100%;
+  background: linear-gradient(90deg, var(--purple), var(--pink));
+  color: #170d29;
+  border: 0;
+  border-radius: 14px;
+  padding: 13px;
+  margin-top: 12px;
+  font-weight: bold;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+.main-btn:disabled {
+  opacity: .4;
+  cursor: default;
+}
+
+.score {
+  text-align: center;
+  color: var(--blue);
+  font-weight: bold;
+}
+
+.small-note {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.memory-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 9px;
+  margin-top: 15px;
+}
+
+.memory-card {
+  min-height: 75px;
+  border: 1px solid #514273;
+  background: #2a2143;
+  color: var(--text);
+  border-radius: 12px;
+  font-size: 25px;
+  cursor: pointer;
+}
+
+.memory-card.matched {
+  background: #16452f;
+  border-color: var(--good);
+}
+
+.board {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  max-width: 300px;
+  margin: 16px auto;
+}
+
+.cell {
+  aspect-ratio: 1;
+  border: 1px solid #514273;
+  background: #29213f;
+  border-radius: 14px;
+  color: var(--pink);
+  font-size: 40px;
+  cursor: pointer;
+}
+
+.rps-buttons {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin: 20px 0;
+}
+
+.rps-buttons button {
+  background: #29213f;
+  border: 1px solid #514273;
+  color: white;
+  border-radius: 15px;
+  padding: 14px;
+  font-size: 28px;
+  cursor: pointer;
+}
+
+footer {
+  text-align: center;
+  color: var(--muted);
+  font-size: 12px;
+  padding: 25px 10px;
+}
+
+@media (max-width: 480px) {
+  .answers {
+    grid-template-columns: 1fr;
+  }
+
+  .panel {
+    padding: 13px;
+  }
+
+  .memory-card {
+    min-height: 62px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">NEBULA • ARCADE</div>
+  <h1>Biblioteca de Jogos</h1>
+  <p>Entre no universo dos animes, K-pop, desafios de lógica e minijogos!</p>
+</header>
+
+<main class="container">
+
+<a class="home-link" href="index.html">← Voltar para a página inicial</a>
+
+<h2 class="section-title">Escolha uma categoria</h2>
+
+<div class="categories">
+  <button class="category active" data-filter="todos">Todos</button>
+  <button class="category" data-filter="anime">Anime</button>
+  <button class="category" data-filter="kpop">K-pop</button>
+  <button class="category" data-filter="misturado">Misturados</button>
+  <button class="category" data-filter="logica">Lógica</button>
+  <button class="category" data-filter="minijogos">Minijogos</button>
+</div>
+
+<div class="game-grid">
+
+  <button class="game-card" data-game="anime" data-category="anime">
+    <span class="game-icon">🎌</span>
+    <strong>Quiz de Anime</strong>
+    <small>Teste seus conhecimentos sobre animes.</small>
+  </button>
+
+  <button class="game-card" data-game="kpop" data-category="kpop">
+    <span class="game-icon">🎤</span>
+    <strong>Quiz de K-pop</strong>
+    <small>Grupos, integrantes e curiosidades.</small>
+  </button>
+
+  <button class="game-card" data-game="misto" data-category="misturado">
+    <span class="game-icon">🌌</span>
+    <strong>Quiz Misturado</strong>
+    <small>Anime e K-pop no mesmo desafio.</small>
+  </button>
+
+  <button class="game-card" data-game="personagem" data-category="anime">
+    <span class="game-icon">🔍</span>
+    <strong>Quem é o personagem?</strong>
+    <small>Descubra pelas pistas.</small>
+  </button>
+
+  <button class="game-card" data-game="nomes" data-category="misturado">
+    <span class="game-icon">🧩</span>
+    <strong>Complete o nome</strong>
+    <small>Complete nomes de animes e grupos.</small>
+  </button>
+
+  <button class="game-card" data-game="logica" data-category="logica">
+    <span class="game-icon">🧠</span>
+    <strong>Desafio de lógica</strong>
+    <small>Resolva perguntas de raciocínio.</small>
+  </button>
+
+  <button class="game-card" data-game="memoria" data-category="minijogos">
+    <span class="game-icon">🃏</span>
+    <strong>Jogo da memória</strong>
+    <small>Encontre todos os pares.</small>
+  </button>
+
+  <button class="game-card" data-game="velha" data-category="minijogos">
+    <span class="game-icon">⭕</span>
+    <strong>Jogo da velha</strong>
+    <small>Dois jogadores no mesmo celular.</small>
+  </button>
+
+  <button class="game-card" data-game="ppt" data-category="minijogos">
+    <span class="game-icon">✊</span>
+    <strong>Pedra, papel e tesoura</strong>
+    <small>Desafie o computador.</small>
+  </button>
+
+</div>
+
+<section class="panel" id="gamePanel">
+  <div class="panel-head">
+    <h2 id="panelTitle">Jogo</h2>
+    <button class="close-btn" id="closeGame">Fechar ✕</button>
+  </div>
+  <div id="gameContent"></div>
+</section>
+
+</main>
+
+<footer>
+  NEBULA • Um universo de fandoms, diversão e criatividade.
+</footer>
+
+<script>
+const panel = document.getElementById("gamePanel");
+const panelTitle = document.getElementById("panelTitle");
+const gameContent = document.getElementById("gameContent");
+
+let currentGame = "";
+let questions = [];
+let questionIndex = 0;
+let points = 0;
+let answered = false;
+
+/* PERGUNTAS DE ANIME */
+
+const animeQuestions = [
+  {
+    subject: "Tanjiro Kamado",
+    emoji: "⚔️",
+    question: "Com quantos anos Tanjiro tinha no começo de Demon Slayer?",
+    options: ["13 anos", "16 anos", "18 anos", "20 anos"],
+    answer: "13 anos"
+  },
+  {
+    subject: "Frieren",
+    emoji: "✨",
+    question: "Quem é a personagem principal de Frieren e a Jornada para o Além?",
+    options: ["Fern", "Frieren", "Stark", "Aura"],
+    answer: "Frieren"
+  },
+  {
+    subject: "Blue Lock",
+    emoji: "⚽",
+    question: "Blue Lock é um anime sobre qual esporte?",
+    options: ["Vôlei", "Basquete", "Futebol", "Tênis"],
+    answer: "Futebol"
+  },
+  {
+    subject: "Naruto Uzumaki",
+    emoji: "🍥",
+    question: "Qual é o sonho de Naruto?",
+    options: ["Ser Hokage", "Ser samurai", "Ser médico", "Ser músico"],
+    answer: "Ser Hokage"
+  },
+  {
+    subject: "Haikyuu!!",
+    emoji: "🏐",
+    question: "Qual esporte é praticado em Haikyuu!!?",
+    options: ["Futebol", "Vôlei", "Handebol", "Basquete"],
+    answer: "Vôlei"
+  },
+  {
+    subject: "Monkey D. Luffy",
+    emoji: "🏴‍☠️",
+    question: "Qual é o objetivo de Luffy?",
+    options: ["Ser o Rei dos Piratas", "Ser Hokage", "Ser espadachim", "Ser marinheiro"],
+    answer: "Ser o Rei dos Piratas"
+  }
+];
+
+/* PERGUNTAS DE K-POP
+   Grupo: imagem de uma integrante.
+   Integrante: imagem do grupo.
+*/
+
+const kpopQuestions = [
+  {
+    subject: "TWICE",
+    emoji: "💖",
+    imageRule: "member",
+    question: "Quantas integrantes tem o TWICE?",
+    options: ["5", "7", "9", "11"],
+    answer: "9"
+  },
+  {
+    subject: "Bang Chan",
+    emoji: "🐺",
+    imageRule: "group",
+    question: "De qual grupo Bang Chan é integrante?",
+    options: ["ATEEZ", "Stray Kids", "TXT", "ENHYPEN"],
+    answer: "Stray Kids"
+  },
+  {
+    subject: "Stray Kids",
+    emoji: "⭐",
+    imageRule: "member",
+    question: "Quantos integrantes tem o Stray Kids?",
+    options: ["6", "7", "8", "9"],
+    answer: "8"
+  },
+  {
+    subject: "Nayeon",
+    emoji: "🐰",
+    imageRule: "group",
+    question: "Nayeon faz parte de qual grupo?",
+    options: ["BLACKPINK", "TWICE", "IVE", "Red Velvet"],
+    answer: "TWICE"
+  },
+  {
+    subject: "BLACKPINK",
+    emoji: "🖤",
+    imageRule: "member",
+    question: "Qual destas opções é uma integrante do BLACKPINK?",
+    options: ["Lisa", "Momo", "Sana", "Yuna"],
+    answer: "Lisa"
+  },
+  {
+    subject: "Felix",
+    emoji: "🐥",
+    imageRule: "group",
+    question: "Felix é integrante de qual grupo?",
+    options: ["Stray Kids", "BTS", "SEVENTEEN", "EXO"],
+    answer: "Stray Kids"
+  }
+];
+
+/* QUIZ MISTURADO */
+
+const mixedQuestions = [
+  {
+    subject: "Tanjiro",
+    emoji: "⚔️",
+    question: "Qual é o nome da irmã de Tanjiro?",
+    options: ["Nezuko", "Mikasa", "Sakura", "Nami"],
+    answer: "Nezuko"
+  },
+  {
+    subject: "TWICE",
+    emoji: "💖",
+    imageRule: "member",
+    question: "Qual grupo lançou a música The Feels?",
+    options: ["TWICE", "IVE", "aespa", "ITZY"],
+    answer: "TWICE"
+  },
+  {
+    subject: "Demon Slayer",
+    emoji: "🌸",
+    question: "Qual é o nome japonês de Demon Slayer?",
+    options: ["Kimetsu no Yaiba", "One Piece", "Jujutsu Kaisen", "Naruto"],
+    answer: "Kimetsu no Yaiba"
+  },
+  {
+    subject: "Han",
+    emoji: "🐿️",
+    imageRule: "group",
+    question: "Han é integrante de qual grupo?",
+    options: ["Stray Kids", "TXT", "BTS", "NCT"],
+    answer: "Stray Kids"
+  }
+];
+
+/* ADIVINHAR PERSONAGEM */
+
+const characterQuestions = [
+  {
+    subject: "Frieren",
+    emoji: "✨",
+    question: "Sou uma elfa maga que viveu por muitos séculos. Quem sou?",
+    options: ["Frieren", "Fern", "Anya", "Nezuko"],
+    answer: "Frieren"
+  },
+  {
+    subject: "Tanjiro",
+    emoji: "⚔️",
+    question: "Uso uma espada Nichirin e procuro salvar minha irmã. Quem sou?",
+    options: ["Zenitsu", "Tanjiro", "Inosuke", "Giyu"],
+    answer: "Tanjiro"
+  },
+  {
+    subject: "Naruto",
+    emoji: "🍥",
+    question: "Sou um ninja de Konoha e tenho uma raposa de nove caudas. Quem sou?",
+    options: ["Sasuke", "Kakashi", "Naruto", "Shikamaru"],
+    answer: "Naruto"
+  }
+];
+
+/* COMPLETAR NOMES */
+
+const nameQuestions = [
+  {
+    subject: "Demon Slayer",
+    emoji: "⚔️",
+    question: "Complete o nome: Kimetsu no ____",
+    options: ["Yaiba", "Kaisen", "Hero", "Piece"],
+    answer: "Yaiba"
+  },
+  {
+    subject: "Stray Kids",
+    emoji: "⭐",
+    imageRule: "member",
+    question: "Complete o nome do grupo: Stray ____",
+    options: ["Boys", "Kids", "Stars", "Dream"],
+    answer: "Kids"
+  },
+  {
+    subject: "Jujutsu Kaisen",
+    emoji: "👻",
+    question: "Complete o nome: Jujutsu ____",
+    options: ["Kaisen", "Yaiba", "Shippuden", "Academy"],
+    answer: "Kaisen"
+  },
+  {
+    subject: "BLACKPINK",
+    emoji: "🖤",
+    imageRule: "member",
+    question: "Complete o nome do grupo: BLACK____",
+    options: ["STAR", "PINK", "MOON", "LOVE"],
+    answer: "PINK"
+  }
+];
+
+/* DESAFIOS DE LÓGICA */
+
+const logicQuestions = [
+  {
+    subject: "Raciocínio",
+    emoji: "🧠",
+    question: "3 gatos pegam 3 ratos em 3 minutos. Quanto tempo 6 gatos levam para pegar 6 ratos?",
+    options: ["3 minutos", "6 minutos", "9 minutos", "12 minutos"],
+    answer: "3 minutos"
+  },
+  {
+    subject: "Sequência",
+    emoji: "🔢",
+    question: "Qual número completa a sequência: 2, 4, 8, 16, __?",
+    options: ["18", "24", "32", "36"],
+    answer: "32"
+  },
+  {
+    subject: "Enigma",
+    emoji: "🔎",
+    question: "O que fica maior quanto mais você tira?",
+    options: ["Uma caixa", "Um buraco", "Uma pedra", "Uma sombra"],
+    answer: "Um buraco"
+  },
+  {
+    subject: "Raciocínio",
+    emoji: "🧩",
+    question: "Tenho cidades, mas não casas; rios, mas não água. O que sou?",
+    options: ["Um mapa", "Um livro", "Uma floresta", "Uma fotografia"],
+    answer: "Um mapa"
+  }
+];
+
+/* IMAGENS E IMAGEM DE RESERVA */
+
+function fallbackImage(emoji, title) {
+  const svg =
+    '<svg xmlns="http://www.w3.org/2000/svg" width="600" height="380">' +
+    '<rect width="100%" height="100%" fill="#201735"/>' +
+    '<circle cx="300" cy="150" r="105" fill="#39265c"/>' +
+    '<text x="300" y="180" font-size="100" text-anchor="middle">' +
+    emoji + '</text>' +
+    '<text x="300" y="320" font-size="28" fill="#f0abfc" ' +
+    'text-anchor="middle" font-family="Arial">' +
+    title + '</text></svg>';
+
+  return "data:image/svg+xml;charset=UTF-8," +
+    encodeURIComponent(svg);
+}
+
+function makeImage(question) {
+  const img = document.createElement("img");
+  img.className = "quiz-image";
+  img.alt = question.subject || "Imagem do desafio";
+
+  /*
+    Para K-pop:
+    - pergunta sobre grupo = imagem de uma pessoa
+    - pergunta sobre integrante = imagem de grupo
+
+    Estas são imagens genéricas de exemplo.
+    Você poderá trocar os links por fotos autorizadas.
+  */
+
+  if (question.imageRule === "member") {
+    img.src =
+      "https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=600";
+  } else if (question.imageRule === "group") {
+    img.src =
+      "https://images.unsplash.com/photo-1529156069898-49953e39b3ac?w=600";
+  } else {
+    img.src = fallbackImage(
+      question.emoji || "🌌",
+      question.subject || "NEBULA"
+    );
+  }
+
+  img.onerror = function() {
+    img.onerror = null;
+    img.src = fallbackImage(
+      question.emoji || "🌌",
+      question.subject || "NEBULA"
+    );
+  };
+
+  return img;
+}
+
+/* FILTRO DAS CATEGORIAS */
+
+document.querySelectorAll(".category").forEach(button => {
+  button.addEventListener("click", () => {
+    document.querySelectorAll(".category").forEach(item =>
+      item.classList.remove("active")
+    );
+
+    button.classList.add("active");
+    const filter = button.dataset.filter;
+
+    document.querySelectorAll(".game-card").forEach(card => {
+      card.style.display =
+        filter === "todos" ||
+        card.dataset.category === filter
+          ? ""
+          : "none";
+    });
+  });
+});
+
+/* ABRIR OS JOGOS */
+
+document.querySelectorAll(".game-card").forEach(card => {
+  card.addEventListener("click", () => {
+    openGame(card.dataset.game);
+  });
+});
+
+document.getElementById("closeGame").addEventListener("click", () => {
+  panel.classList.remove("show");
+});
+
+function openGame(game) {
+  currentGame = game;
+  panel.classList.add("show");
+  gameContent.innerHTML = "";
+  panel.scrollIntoView({ behavior: "smooth", block: "start" });
+
+  if (game === "anime") {
+    startQuiz("Quiz de Anime", animeQuestions);
+  } else if (game === "kpop") {
+    startQuiz("Quiz de K-pop", kpopQuestions);
+  } else if (game === "misto") {
+    startQuiz("Quiz Misturado", mixedQuestions);
+  } else if (game === "personagem") {
+    startQuiz("Quem é o personagem?", characterQuestions);
+  } else if (game === "nomes") {
+    startQuiz("Complete o nome", nameQuestions);
+  } else if (game === "logica") {
+    startQuiz("Desafio de lógica", logicQuestions);
+  } else if (game === "memoria") {
+    startMemory();
+  } else if (game === "velha") {
+    startTicTacToe();
+  } else if (game === "ppt") {
+    startRockPaperScissors();
+  }
+}
+
+/* FUNCIONAMENTO DOS QUIZZES */
+
+function startQuiz(title, questionList) {
+  panelTitle.textContent = title;
+  questions = questionList.slice();
+  questionIndex = 0;
+  points = 0;
+  answered = false;
+  showQuestion();
+}
+
+function showQuestion() {
+  const q = questions[questionIndex];
+  gameContent.innerHTML = "";
+
+  const score = document.createElement("p");
+  score.className = "score";
+  score.textContent =
+    "Pergunta " + (questionIndex + 1) + " de " +
+    questions.length + " • Pontos: " + points;
+  gameContent.appendChild(score);
+
+  const progress = document.createElement("div");
+  progress.className = "progress";
+
+  const fill = document.createElement("div");
+  fill.className = "progress-fill";
+  fill.style.width =
+    ((questionIndex + 1) / questions.length * 100) + "%";
+
+  progress.appendChild(fill);
+  gameContent.appendChild(progress);
+
+  gameContent.appendChild(makeImage(q));
+
+  const question = document.createElement("div");
+  question.className = "question";
+  question.textContent = q.question;
+  gameContent.appendChild(question);
+
+  const answers = document.createElement("div");
+  answers.className = "answers";
+
+  const feedback = document.createElement("div");
+  feedback.className = "feedback";
+
+  const next = document.createElement("button");
+  next.className = "main-btn";
+  next.textContent = "Próxima pergunta";
+  next.disabled = true;
+
+  q.options.forEach(option => {
+    const button = document.createElement("button");
+    button.className = "answer";
+    button.textContent = option;
+
+    button.addEventListener("click", () => {
+      if (answered) return;
+      answered = true;
+
+      answers.querySelectorAll("button").forEach(item => {
+        item.disabled = true;
+
+        if (item.textContent === q.answer) {
+          item.classList.add("correct");
+        }
+      });
+
+      if (option === q.answer) {
+        points++;
+        feedback.textContent = "Acertou! ✨";
+        feedback.className = "feedback good";
+      } else {
+        button.classList.add("wrong");
+        feedback.textContent = "Resposta correta: " + q.answer;
+        feedback.className = "feedback bad";
+      }
+
+      score.textContent =
+        "Pergunta " + (questionIndex + 1) + " de " +
+        questions.length + " • Pontos: " + points;
+
+      next.disabled = false;
+    });
+
+    answers.appendChild(button);
+  });
+
+  next.addEventListener("click", () => {
+    questionIndex++;
+
+    if (questionIndex < questions.length) {
+      answered = false;
+      showQuestion();
+    } else {
+      showQuizResult();
+    }
+  });
+
+  gameContent.appendChild(answers);
+  gameContent.appendChild(feedback);
+  gameContent.appendChild(next);
+}
+
+function showQuizResult() {
+  gameContent.innerHTML =
+    '<div class="question">' +
+    '<h2>Desafio concluído!</h2>' +
+    '<p>Você acertou <strong>' + points + '</strong> de ' +
+    questions.length + ' perguntas.</p>' +
+    '</div>';
+
+  const again = document.createElement("button");
+  again.className = "main-btn";
+  again.textContent = "Jogar novamente";
+  again.addEventListener("click", () => openGame(currentGame));
+
+  gameContent.appendChild(again);
+}
+
+/* JOGO DA MEMÓRIA */
+
+function startMemory() {
+  panelTitle.textContent = "Jogo da memória";
+  gameContent.innerHTML =
+    '<p class="small-note">Encontre os pares iguais. Toque em duas cartas por vez.</p>';
+
+  const symbols = ["🌙", "⭐", "🎤", "🎌", "💜", "⚔️", "🐺", "🎧"];
+  const cards = symbols.concat(symbols).sort(() => Math.random() - .5);
+
+  let first = null;
+  let lock = false;
+  let matches = 0;
+  let moves = 0;
+
+  const status = document.createElement("p");
+  status.className = "score";
+  status.textContent = "Pares: 0/8 • Jogadas: 0";
+  gameContent.appendChild(status);
+
+  const grid = document.createElement("div");
+  grid.className = "memory-grid";
+  gameContent.appendChild(grid);
+
+  cards.forEach(symbol => {
+    const card = document.createElement("button");
+    card.className = "memory-card";
+    card.textContent = "❔";
+    card.dataset.symbol = symbol;
+
+    card.addEventListener("click", () => {
+      if (lock || card.classList.contains("matched") ||
+          card === first) return;
+
+      card.textContent = symbol;
+
+      if (!first) {
+        first = card;
+        return;
+      }
+
+      moves++;
+      lock = true;
+
+      if (first.dataset.symbol === card.dataset.symbol) {
+        first.classList.add("matched");
+        card.classList.add("matched");
+        matches++;
+        first = null;
+        lock = false;
+      } else {
+        const previous = first;
+        first = null;
+
+        setTimeout(() => {
+          previous.textContent = "❔";
+          card.textContent = "❔";
+          lock = false;
+        }, 700);
+      }
+
+      status.textContent =
+        "Pares: " + matches + "/8 • Jogadas: " + moves;
+
+      if (matches === 8) {
+        status.textContent =
+          "Você encontrou todos os pares em " + moves + " jogadas!";
+      }
+    });
+
+    grid.appendChild(card);
+  });
+}
+
+/* JOGO DA VELHA */
+
+function startTicTacToe() {
+  panelTitle.textContent = "Jogo da velha";
+  gameContent.innerHTML =
+    '<p class="small-note">Dois jogadores no mesmo celular. X começa.</p>';
+
+  let board = ["", "", "", "", "", "", "", "", ""];
+  let turn = "X";
+  let finished = false;
+
+  const status = document.createElement("p");
+  status.className = "score";
+  status.textContent = "Vez do jogador X";
+  gameContent.appendChild(status);
+
+  const grid = document.createElement("div");
+  grid.className = "board";
+  gameContent.appendChild(grid);
+
+  const winningLines = [
+    [0,1,2], [3,4,5], [6,7,8],
+    [0,3,6], [1,4,7], [2,5,8],
+    [0,4,8], [2,4,6]
+  ];
+
+  function checkWinner() {
+    for (const line of winningLines) {
+      const [a, b, c] = line;
+
+      if (board[a] && board[a] === board[b] &&
+          board[a] === board[c]) {
+        return board[a];
+      }
+    }
+
+    return board.every(cell => cell !== "") ? "empate" : "";
+  }
+
+  function reset() {
+    board = ["", "", "", "", "", "", "", "", ""];
+    turn = "X";
+    finished = false;
+    status.textContent = "Vez do jogador X";
+
+    grid.querySelectorAll("button").forEach(cell => {
+      cell.textContent = "";
+      cell.disabled = false;
+    });
+  }
+
+  for (let i = 0; i < 9; i++) {
+    const cell = document.createElement("button");
+    cell.className = "cell";
+
+    cell.addEventListener("click", () => {
+      if (finished || board[i]) return;
+
+      board[i] = turn;
+      cell.textContent = turn;
+
+      const winner = checkWinner();
+
+      if (winner) {
+        finished = true;
+        status.textContent =
+          winner === "empate" ? "Deu empate!" :
+          "Jogador " + winner + " venceu!";
+
+        grid.querySelectorAll("button").forEach(item =>
+          item.disabled = true
+        );
+      } else {
+        turn = turn === "X" ? "O" : "X";
+        status.textContent = "Vez do jogador " + turn;
+      }
+    });
+
+    grid.appendChild(cell);
+  }
+
+  const resetButton = document.createElement("button");
+  resetButton.className = "main-btn";
+  resetButton.textContent = "Recomeçar";
+  resetButton.addEventListener("click", reset);
+  gameContent.appendChild(resetButton);
+}
+
+/* PEDRA, PAPEL E TESOURA */
+
+function startRockPaperScissors() {
+  panelTitle.textContent = "Pedra, papel e tesoura";
+
+  gameContent.innerHTML =
+    '<p class="question">Escolha sua jogada!</p>' +
+    '<div class="rps-buttons">' +
+    '<button data-choice="pedra">✊</button>' +
+    '<button data-choice="papel">✋</button>' +
+    '<button data-choice="tesoura">✌️</button>' +
+    '</div>' +
+    '<p class="feedback" id="rpsResult">Boa sorte!</p>' +
+    '<p class="score" id="rpsScore">Você: 0 • Computador: 0</p>' +
+    '<button class="main-btn" id="rpsReset">Zerar placar</button>';
+
+  let playerScore = 0;
+  let computerScore = 0;
+
+  const choices = ["pedra", "papel", "tesoura"];
+  const icons = {
+    pedra: "✊",
+    papel: "✋",
+    tesoura: "✌️"
+  };
+
+  const result = document.getElementById("rpsResult");
+  const score = document.getElementById("rpsScore");
+
+  gameContent.querySelectorAll("[data-choice]").forEach(button => {
+    button.addEventListener("click", () => {
+      const player = button.dataset.choice;
+      const computer = choices[Math.floor(Math.random() * 3)];
+
+      let message = "Empate!";
+
+      if (player !== computer) {
+        const playerWins =
+          (player === "pedra" && computer === "tesoura") ||
+          (player === "papel" && computer === "pedra") ||
+          (player === "tesoura" && computer === "papel");
+
+        if (playerWins) {
+          playerScore++;
+          message = "Você venceu!";
+        } else {
+          computerScore++;
+          message = "O computador venceu!";
+        }
+      }
+
+      result.textContent =
+        icons[player] + " Você • " + icons[computer] +
+        " Computador — " + message;
+
+      score.textContent =
+        "Você: " + playerScore + " • Computador: " + computerScore;
+    });
+  });
+
+  document.getElementById("rpsReset").addEventListener("click", () => {
+    playerScore = 0;
+    computerScore = 0;
+    result.textContent = "Placar zerado. Escolha sua jogada!";
+    score.textContent = "Você: 0 • Computador: 0";
+  });
+}
+</script>
+
+</body>
+</html>
