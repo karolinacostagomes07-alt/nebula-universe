@@ -1,0 +1,527 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Escola de Desenho | NEBULA</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  color: #f5efff;
+  background: #100c19;
+}
+
+header {
+  padding: 25px 15px;
+  text-align: center;
+  background: linear-gradient(135deg, #28133e, #110d1b);
+  border-bottom: 2px solid #7041a5;
+}
+
+header h1 {
+  margin: 0;
+  color: #d9b8ff;
+  font-size: 30px;
+}
+
+header p {
+  color: #c7b4d9;
+}
+
+.voltar {
+  display: inline-block;
+  margin-top: 12px;
+  color: #e2c8ff;
+  text-decoration: none;
+}
+
+main {
+  max-width: 1000px;
+  margin: auto;
+  padding: 20px 14px;
+}
+
+.banner {
+  padding: 25px;
+  margin-bottom: 20px;
+  border-radius: 18px;
+  background: linear-gradient(135deg, #382052, #21132f);
+  border: 1px solid #65418a;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.banner h2 {
+  color: #e6ccff;
+  font-size: 25px;
+}
+
+.banner p {
+  line-height: 1.6;
+}
+
+.decoracao {
+  font-size: 25px;
+  margin: 10px;
+}
+
+input {
+  width: 100%;
+  padding: 14px;
+  border-radius: 12px;
+  border: 1px solid #68478c;
+  background: #1c1528;
+  color: white;
+  font-size: 16px;
+  margin-bottom: 18px;
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+  margin-bottom: 25px;
+}
+
+.tag {
+  border: 1px solid #75529a;
+  background: #241831;
+  color: #e3ceff;
+  padding: 10px 14px;
+  border-radius: 20px;
+  cursor: pointer;
+}
+
+.tag.ativa,
+.tag:hover {
+  background: #7948a8;
+  color: white;
+}
+
+.grade {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 16px;
+}
+
+.card {
+  background: #1b1426;
+  border: 1px solid #38264d;
+  border-radius: 16px;
+  overflow: hidden;
+  transition: 0.2s;
+}
+
+.card:hover {
+  transform: translateY(-4px);
+  border-color: #9b70c7;
+}
+
+.card img {
+  width: 100%;
+  height: 145px;
+  object-fit: cover;
+  display: block;
+}
+
+.card-conteudo {
+  padding: 15px;
+}
+
+.card h3 {
+  color: #d8b5ff;
+  margin-top: 0;
+}
+
+.card p {
+  color: #d0c4dc;
+  line-height: 1.5;
+  font-size: 14px;
+}
+
+.card button {
+  width: 100%;
+  padding: 11px;
+  background: #68418e;
+  color: white;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  margin-top: 8px;
+}
+
+.aula {
+  display: none;
+  margin-top: 25px;
+  padding: 20px;
+  background: #21172e;
+  border: 1px solid #76519a;
+  border-radius: 16px;
+  line-height: 1.7;
+}
+
+.aula h2 {
+  color: #dcbcff;
+}
+
+.aula h3 {
+  color: #cda7f5;
+}
+
+.aula li {
+  margin-bottom: 8px;
+}
+
+.dica {
+  padding: 14px;
+  background: #30203f;
+  border-left: 4px solid #b78ae3;
+  border-radius: 8px;
+  margin: 15px 0;
+}
+
+footer {
+  text-align: center;
+  padding: 25px;
+  color: #a995bc;
+}
+
+.escondido {
+  display: none !important;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>✦ NEBULA ✦</h1>
+  <p>Escola de Desenho</p>
+  <a class="voltar" href="index.html">← Voltar para o início</a>
+</header>
+
+<main>
+
+<section class="banner">
+  <div class="decoracao">✎ ✧ 🎨 ✧ ✎</div>
+  <h2>Seu universo artístico começa aqui</h2>
+  <p>
+    Aprenda a desenhar do zero, descubra técnicas,
+    pratique suas habilidades e transforme suas ideias em arte.
+  </p>
+  <div class="decoracao">♡ ✦ ☾ ✦ ♡</div>
+</section>
+
+<input
+  type="text"
+  id="pesquisa"
+  placeholder="Pesquisar uma aula ou assunto..."
+>
+
+<div class="tags">
+  <button class="tag ativa" data-categoria="todas">Todas</button>
+  <button class="tag" data-categoria="fundamentos">Fundamentos</button>
+  <button class="tag" data-categoria="esboco">Esboço</button>
+  <button class="tag" data-categoria="anatomia">Anatomia</button>
+  <button class="tag" data-categoria="rosto">Rostos</button>
+  <button class="tag" data-categoria="cabelo">Cabelo e roupas</button>
+  <button class="tag" data-categoria="sombra">Sombreamento</button>
+  <button class="tag" data-categoria="cores">Coloração</button>
+  <button class="tag" data-categoria="estilos">Estilos</button>
+  <button class="tag" data-categoria="ideias">Ideias</button>
+</div>
+
+<section class="grade" id="grade">
+
+<div class="card" data-categoria="fundamentos">
+<img src="https://images.unsplash.com/photo-1513364776144-60967b0f800f?auto=format&fit=crop&w=700&q=80" alt="Materiais artísticos">
+<div class="card-conteudo">
+<h3>Como o desenho funciona</h3>
+<p>Conheça linhas, formas, observação e os princípios básicos do desenho.</p>
+<button onclick="abrirAula('fundamentos')">Começar aula</button>
+</div>
+</div>
+
+<div class="card" data-categoria="esboco">
+<img src="https://images.unsplash.com/photo-1513475382585-d06e58bcb0e0?auto=format&fit=crop&w=700&q=80" alt="Desenho e esboço">
+<div class="card-conteudo">
+<h3>Esboço</h3>
+<p>Aprenda a construir desenhos usando formas simples e linhas leves.</p>
+<button onclick="abrirAula('esboco')">Começar aula</button>
+</div>
+</div>
+
+<div class="card" data-categoria="anatomia">
+<img src="https://images.unsplash.com/photo-1513364776144-60967b0f800f?auto=format&fit=crop&w=700&q=80" alt="Estudo artístico">
+<div class="card-conteudo">
+<h3>Anatomia</h3>
+<p>Estude proporções, poses, mãos, pés e estrutura do corpo.</p>
+<button onclick="abrirAula('anatomia')">Começar aula</button>
+</div>
+</div>
+
+<div class="card" data-categoria="rosto">
+<img src="https://images.unsplash.com/photo-1541961017774-22349e4a1262?auto=format&fit=crop&w=700&q=80" alt="Arte e ilustração">
+<div class="card-conteudo">
+<h3>Rostos e expressões</h3>
+<p>Desenhe olhos, nariz, boca e diferentes emoções.</p>
+<button onclick="abrirAula('rosto')">Começar aula</button>
+</div>
+</div>
+
+<div class="card" data-categoria="cabelo">
+<img src="https://images.unsplash.com/photo-1513519245088-0e12902e5a38?auto=format&fit=crop&w=700&q=80" alt="Ilustração artística">
+<div class="card-conteudo">
+<h3>Cabelo e roupas</h3>
+<p>Aprenda a criar penteados, tecidos e dobras naturais.</p>
+<button onclick="abrirAula('cabelo')">Começar aula</button>
+</div>
+</div>
+
+<div class="card" data-categoria="sombra">
+<img src="https://images.unsplash.com/photo-1513364776144-60967b0f800f?auto=format&fit=crop&w=700&q=80" alt="Materiais para desenho">
+<div class="card-conteudo">
+<h3>Sombreamento</h3>
+<p>Descubra luz, sombra, volume e como deixar o desenho mais realista.</p>
+<button onclick="abrirAula('sombra')">Começar aula</button>
+</div>
+</div>
+
+<div class="card" data-categoria="cores">
+<img src="https://images.unsplash.com/photo-1513475382585-d06e58bcb0e0?auto=format&fit=crop&w=700&q=80" alt="Arte colorida">
+<div class="card-conteudo">
+<h3>Coloração</h3>
+<p>Aprenda teoria das cores, paletas e combinações.</p>
+<button onclick="abrirAula('cores')">Começar aula</button>
+</div>
+</div>
+
+<div class="card" data-categoria="estilos">
+<img src="https://images.unsplash.com/photo-1541961017774-22349e4a1262?auto=format&fit=crop&w=700&q=80" alt="Estilo artístico">
+<div class="card-conteudo">
+<h3>Estilos de desenho</h3>
+<p>Explore anime, cartoon, chibi, realismo e outros estilos.</p>
+<button onclick="abrirAula('estilos')">Começar aula</button>
+</div>
+</div>
+
+<div class="card" data-categoria="ideias">
+<img src="https://images.unsplash.com/photo-1513519245088-0e12902e5a38?auto=format&fit=crop&w=700&q=80" alt="Inspiração artística">
+<div class="card-conteudo">
+<h3>Ideias e desafios</h3>
+<p>Encontre temas para desenhar e exercícios para praticar.</p>
+<button onclick="abrirAula('ideias')">Ver ideias</button>
+</div>
+</div>
+
+</section>
+
+<section class="aula" id="aula">
+  <button class="tag" onclick="fecharAula()">← Voltar às categorias</button>
+  <div id="conteudoAula"></div>
+</section>
+
+</main>
+
+<footer>
+  ✦ NEBULA — Seu universo, sua arte ✦
+</footer>
+
+<script>
+const aulas = {
+fundamentos: `
+<h2>Como o desenho funciona</h2>
+<p>Desenhar é observar e transformar o que vemos ou imaginamos em linhas, formas e valores.</p>
+<h3>O que estudar primeiro</h3>
+<ul>
+<li>Linhas retas, curvas e formas geométricas.</li>
+<li>Observar o tamanho e a posição dos objetos.</li>
+<li>Construir objetos usando círculos, quadrados e cilindros.</li>
+<li>Treinar a coordenação entre olhos e mãos.</li>
+</ul>
+<div class="dica">Dica: desenhe um objeto simples da sua casa sem se preocupar em ficar perfeito.</div>
+<h3>Exercício</h3>
+<p>Desenhe uma caneca usando apenas círculos, linhas e formas básicas.</p>
+`,
+
+esboco: `
+<h2>Esboço</h2>
+<p>O esboço é a estrutura inicial do desenho. Ele ajuda a organizar a ideia antes dos detalhes.</p>
+<h3>Passo a passo</h3>
+<ol>
+<li>Comece com formas simples.</li>
+<li>Marque a posição da cabeça e do corpo.</li>
+<li>Use linhas leves para ajustar a pose.</li>
+<li>Confira as proporções.</li>
+<li>Depois, adicione os detalhes.</li>
+</ol>
+<div class="dica">Não aperte muito o lápis no começo. O esboço pode ser corrigido várias vezes.</div>
+<h3>Exercício</h3>
+<p>Faça cinco esboços de objetos diferentes em cinco minutos.</p>
+`,
+
+anatomia: `
+<h2>Anatomia para desenho</h2>
+<p>A anatomia artística estuda as formas e proporções do corpo para criar personagens e poses.</p>
+<h3>Comece assim</h3>
+<ul>
+<li>Divida o corpo em cabeça, tronco, braços e pernas.</li>
+<li>Use círculos para as articulações.</li>
+<li>Observe como o peso do corpo muda em cada pose.</li>
+<li>Estude mãos e pés separadamente.</li>
+</ul>
+<div class="dica">Não precisa decorar todos os músculos. Primeiro aprenda a construir o corpo com formas simples.</div>
+<h3>Exercício</h3>
+<p>Desenhe três poses usando círculos e linhas: em pé, sentado e correndo.</p>
+`,
+
+rosto: `
+<h2>Rostos e expressões</h2>
+<p>O rosto pode ser construído com formas simples e linhas de orientação.</p>
+<h3>Construção básica</h3>
+<ul>
+<li>Faça um círculo e marque o centro do rosto.</li>
+<li>Desenhe a linha dos olhos aproximadamente no meio da cabeça.</li>
+<li>Marque a posição do nariz e da boca.</li>
+<li>Observe a distância entre os olhos.</li>
+</ul>
+<h3>Expressões</h3>
+<p>Experimente desenhar alegria, tristeza, raiva, surpresa e vergonha.</p>
+<div class="dica">Pequenas mudanças nas sobrancelhas e na boca podem transformar completamente uma expressão.</div>
+`,
+
+cabelo: `
+<h2>Cabelo e roupas</h2>
+<p>Para desenhar cabelo, pense em mechas e volumes, não em milhares de fios individuais.</p>
+<h3>Cabelo</h3>
+<ul>
+<li>Desenhe primeiro o formato geral.</li>
+<li>Separe o cabelo em mechas grandes.</li>
+<li>Adicione algumas linhas para indicar textura.</li>
+</ul>
+<h3>Roupas</h3>
+<ul>
+<li>Observe onde o tecido está esticado.</li>
+<li>Faça dobras perto dos cotovelos, joelhos e cintura.</li>
+<li>Use linhas curvas para tecidos leves.</li>
+</ul>
+<div class="dica">Desenhe a roupa sobre o corpo primeiro. Depois, ajuste as dobras.</div>
+`,
+
+sombra: `
+<h2>Sombreamento</h2>
+<p>O sombreamento ajuda a mostrar volume e a direção da luz.</p>
+<h3>Valores</h3>
+<ul>
+<li>Branco: área iluminada.</li>
+<li>Cinza claro: luz suave.</li>
+<li>Cinza médio: meia-sombra.</li>
+<li>Cinza escuro: sombra.</li>
+<li>Preto: sombra mais profunda.</li>
+</ul>
+<h3>Como começar</h3>
+<p>Escolha de onde vem a luz. A parte oposta geralmente recebe mais sombra.</p>
+<div class="dica">Treine fazendo uma esfera e sombreando-a como se a luz viesse do canto superior esquerdo.</div>
+`,
+
+cores: `
+<h2>Coloração</h2>
+<p>As cores ajudam a transmitir atmosfera, emoção e profundidade.</p>
+<h3>Conceitos básicos</h3>
+<ul>
+<li>Cores quentes: vermelho, laranja e amarelo.</li>
+<li>Cores frias: azul, verde e violeta.</li>
+<li>Cores complementares criam contraste.</li>
+<li>Uma paleta limitada ajuda a manter harmonia.</li>
+</ul>
+<h3>Exercício</h3>
+<p>Crie três paletas: uma alegre, uma misteriosa e uma tranquila.</p>
+`,
+
+estilos: `
+<h2>Estilos de desenho</h2>
+<h3>Anime</h3>
+<p>Olhos expressivos, formas estilizadas e diferentes proporções.</p>
+<h3>Chibi</h3>
+<p>Personagens pequenos, cabeças grandes e corpos simplificados.</p>
+<h3>Cartoon</h3>
+<p>Formas exageradas, silhuetas claras e expressões marcantes.</p>
+<h3>Realismo</h3>
+<p>Observação cuidadosa de proporções, luz, textura e detalhes.</p>
+<div class="dica">Você pode misturar estilos e desenvolver uma identidade artística própria.</div>
+`,
+
+ideias: `
+<h2>Ideias e desafios de desenho</h2>
+<p>Quando faltar inspiração, escolha um desafio:</p>
+<ul>
+<li>Desenhe um personagem usando apenas três cores.</li>
+<li>Crie um animal fantástico.</li>
+<li>Desenhe seu personagem favorito em outra roupa.</li>
+<li>Faça um desenho sem levantar o lápis.</li>
+<li>Crie um personagem baseado em uma estação do ano.</li>
+<li>Desenhe algo fofo e algo assustador juntos.</li>
+<li>Faça um desenho usando apenas formas geométricas.</li>
+<li>Crie um personagem inspirado em uma música.</li>
+</ul>
+<div class="dica">O objetivo é praticar e se divertir, não fazer uma obra perfeita.</div>
+`
+};
+
+function abrirAula(nome) {
+  document.getElementById("conteudoAula").innerHTML = aulas[nome];
+  document.getElementById("aula").style.display = "block";
+  document.getElementById("aula").scrollIntoView({behavior: "smooth"});
+}
+
+function fecharAula() {
+  document.getElementById("aula").style.display = "none";
+}
+
+const botoes = document.querySelectorAll(".tag[data-categoria]");
+const cards = document.querySelectorAll(".card");
+let categoriaAtual = "todas";
+
+botoes.forEach(botao => {
+  botao.addEventListener("click", () => {
+    categoriaAtual = botao.dataset.categoria;
+
+    botoes.forEach(b => b.classList.remove("ativa"));
+    botao.classList.add("ativa");
+
+    filtrar();
+  });
+});
+
+document.getElementById("pesquisa").addEventListener("input", filtrar);
+
+function filtrar() {
+  const busca = document.getElementById("pesquisa").value.toLowerCase();
+
+  cards.forEach(card => {
+    const categoria = card.dataset.categoria;
+    const texto = card.innerText.toLowerCase();
+
+    const combinaCategoria =
+      categoriaAtual === "todas" || categoria === categoriaAtual;
+
+    const combinaBusca = texto.includes(busca);
+
+    card.classList.toggle(
+      "escondido",
+      !(combinaCategoria && combinaBusca)
+    );
+  });
+}
+</script>
+
+</body>
+</html>
