@@ -1,0 +1,134 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NEBULA — Seu universo geek</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #10091e;
+      color: #fff;
+    }
+    header {
+      padding: 28px 20px;
+      text-align: center;
+      background: #21113c;
+      border-bottom: 2px solid #7651b5;
+    }
+    header h1 {
+      color: #c9a5ff;
+      font-size: 42px;
+      margin: 5px;
+      letter-spacing: 5px;
+    }
+    header p { color: #d5c8e8; }
+    nav {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding: 15px;
+      background: #190e2b;
+    }
+    nav a {
+      color: #e5d5ff;
+      text-decoration: none;
+      padding: 10px;
+      border-radius: 10px;
+      background: #382258;
+    }
+    main {
+      max-width: 950px;
+      margin: auto;
+      padding: 25px 18px;
+    }
+    .welcome {
+      background: linear-gradient(135deg,#39205e,#17102b);
+      padding: 30px 22px;
+      border-radius: 18px;
+      text-align: center;
+    }
+    .welcome h2 { color: #d5b5ff; }
+    .sections {
+      display: grid;
+      grid-template-columns: repeat(auto-fit,minmax(220px,1fr));
+      gap: 15px;
+      margin-top: 25px;
+    }
+    .card {
+      background: #211536;
+      border: 1px solid #67458d;
+      padding: 20px;
+      border-radius: 15px;
+    }
+    .card h3 { color: #c9a5ff; }
+    footer {
+      text-align: center;
+      padding: 25px;
+      color: #a99bbd;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>NEBULA</h1>
+    <p>Seu universo. Sua criatividade. Seu fandom.</p>
+  </header>
+
+  <nav>
+    <a href="#kpop">K-pop</a>
+    <a href="#desenho">Desenho</a>
+    <a href="#fanfic">Fanfics</a>
+    <a href="#animes">Animes</a>
+    <a href="#jogos">Jogos</a>
+    <a href="#twisted">Twisted Wonderland</a>
+    <a href="#naruto">Naruto</a>
+  </nav>
+
+  <main>
+    <section class="welcome">
+      <h2>Bem-vinda ao NEBULA!</h2>
+      <p>Um espaço para descobrir, criar, desenhar e explorar seus universos favoritos.</p>
+    </section>
+
+    <section class="sections">
+      <article class="card" id="kpop">
+        <h3>K-pop</h3>
+        <p>Notícias, lançamentos, grupos e perfis de idols.</p>
+      </article>
+      <article class="card" id="desenho">
+        <h3>Escola de Desenho</h3>
+        <p>Aprenda anatomia, poses, roupas, cabelos e técnicas.</p>
+      </article>
+      <article class="card" id="fanfic">
+        <h3>Estúdio de Fanfics</h3>
+        <p>Crie personagens, histórias e capítulos.</p>
+      </article>
+      <article class="card" id="animes">
+        <h3>Biblioteca de Animes</h3>
+        <p>Explore obras, personagens, temporadas e curiosidades.</p>
+      </article>
+      <article class="card" id="jogos">
+        <h3>Biblioteca de Jogos</h3>
+        <p>Descubra jogos e seus universos.</p>
+      </article>
+      <article class="card" id="twisted">
+        <h3>Twisted Wonderland</h3>
+        <p>Personagens, dormitórios, eventos e histórias.</p>
+      </article>
+      <article class="card" id="naruto">
+        <h3>Universo Naruto</h3>
+        <p>Clãs, personagens, jutsus e curiosidades.</p>
+      </article>
+    </section>
+  </main>
+
+  <footer>
+    NEBULA © 2026 — Feito para fãs e criadores.
+  </footer>
+</body>
+</html>
