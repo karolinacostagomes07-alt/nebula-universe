@@ -1,0 +1,150 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NEBULA | Biblioteca de Animes</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#10091e;color:#fff;font-family:Arial,sans-serif}
+header{background:#21113c;padding:25px 15px;text-align:center;border-bottom:2px solid #8055bd}
+header h1{color:#d4b5ff;letter-spacing:5px;font-size:35px;margin:5px}
+header p{color:#d4c5e9}
+a{color:#d8baff;text-decoration:none}
+.voltar{display:inline-block;margin:18px;background:#392258;padding:10px 16px;border-radius:10px}
+main{max-width:1000px;margin:auto;padding:15px}
+h2{color:#d4b5ff}
+.intro{background:#281943;padding:22px;border-radius:15px;margin-bottom:20px}
+input{width:100%;padding:15px;border:1px solid #8b62bc;border-radius:12px;background:#211536;color:white;font-size:16px;margin:10px 0 20px}
+.catalogo{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:15px}
+.anime{background:#211536;border:1px solid #63458b;border-radius:15px;padding:18px}
+.anime h3{color:#d4b5ff;margin-top:0}
+.anime p{color:#d6cce2;line-height:1.5}
+.anime button{background:#7046a2;color:white;border:0;border-radius:9px;padding:10px 14px;font-size:14px}
+.detalhes{display:none;background:#281943;border-radius:15px;padding:22px;margin-top:20px;line-height:1.7}
+.detalhes h2{color:#d8baff}
+footer{text-align:center;color:#a99bbd;padding:30px}
+</style>
+</head>
+<body>
+<header>
+<h1>NEBULA</h1>
+<p>Biblioteca de Animes</p>
+</header>
+
+<a class="voltar" href="index.html">← Voltar ao início</a>
+
+<main>
+<section class="intro">
+<h2>Explore universos incríveis</h2>
+<p>Encontre seus animes favoritos, conheça personagens e descubra novas histórias.</p>
+</section>
+
+<h2>Pesquisar animes</h2>
+<input id="pesquisa" type="text" placeholder="Digite o nome de um anime..." oninput="filtrar()">
+
+<div class="catalogo" id="catalogo">
+
+<article class="anime">
+<h3>Naruto</h3>
+<p>Um jovem ninja sonha em se tornar Hokage e conquistar o reconhecimento de sua vila.</p>
+<button onclick="abrir('Naruto','Acompanhe Naruto Uzumaki em sua jornada ninja. Conheça o Time 7, os clãs, os jutsus e as vilas do mundo ninja.')">Ver detalhes</button>
+</article>
+
+<article class="anime">
+<h3>Demon Slayer</h3>
+<p>Tanjiro enfrenta demônios em busca de uma maneira de salvar sua irmã.</p>
+<button onclick="abrir('Demon Slayer','Conheça Tanjiro, Nezuko, Zenitsu, Inosuke e os Hashiras. Explore as temporadas e os arcos da história.')">Ver detalhes</button>
+</article>
+
+<article class="anime">
+<h3>Jujutsu Kaisen</h3>
+<p>Feiticeiros enfrentam maldições perigosas para proteger a humanidade.</p>
+<button onclick="abrir('Jujutsu Kaisen','Conheça Yuji Itadori, Megumi Fushiguro, Nobara Kugisaki e Satoru Gojo.')">Ver detalhes</button>
+</article>
+
+<article class="anime">
+<h3>One Piece</h3>
+<p>Luffy parte em uma aventura pelos mares para encontrar o lendário tesouro One Piece.</p>
+<button onclick="abrir('One Piece','Explore a jornada dos Chapéus de Palha, as ilhas e as frutas do diabo.')">Ver detalhes</button>
+</article>
+
+<article class="anime">
+<h3>Spy x Family</h3>
+<p>Um espião, uma assassina e uma criança telepata formam uma família incomum.</p>
+<button onclick="abrir('Spy x Family','Conheça Loid, Yor, Anya e Bond em uma família cheia de segredos.')">Ver detalhes</button>
+</article>
+
+<article class="anime">
+<h3>Frieren</h3>
+<p>Uma maga elfa reflete sobre o tempo e as relações após uma grande aventura.</p>
+<button onclick="abrir('Frieren','Acompanhe Frieren, Fern e Stark em uma jornada de descobertas e memórias.')">Ver detalhes</button>
+</article>
+
+<article class="anime">
+<h3>Black Clover</h3>
+<p>Asta sonha em se tornar o Rei Mago mesmo sem possuir magia.</p>
+<button onclick="abrir('Black Clover','Conheça Asta, Yuno e os esquadrões dos Cavaleiros Mágicos.')">Ver detalhes</button>
+</article>
+
+<article class="anime">
+<h3>Hunter x Hunter</h3>
+<p>Gon parte em uma jornada para encontrar seu pai e se tornar um Hunter.</p>
+<button onclick="abrir('Hunter x Hunter','Explore o universo de Gon, Killua, Kurapika e Leorio.')">Ver detalhes</button>
+</article>
+
+<article class="anime">
+<h3>Blue Lock</h3>
+<p>Jogadores de futebol competem em um projeto para criar o atacante definitivo.</p>
+<button onclick="abrir('Blue Lock','Conheça Isagi, Bachira, Nagi, Rin e os desafios do projeto Blue Lock.')">Ver detalhes</button>
+</article>
+
+<article class="anime">
+<h3>Haikyuu!!</h3>
+<p>Hinata busca realizar seu sonho de jogar vôlei em alto nível.</p>
+<button onclick="abrir('Haikyuu!!','Acompanhe Hinata, Kageyama e o time de vôlei da Karasuno.')">Ver detalhes</button>
+</article>
+
+<article class="anime">
+<h3>Chainsaw Man</h3>
+<p>Denji enfrenta demônios em um mundo perigoso.</p>
+<button onclick="abrir('Chainsaw Man','Conheça Denji, Pochita, Power, Aki e Makima.')">Ver detalhes</button>
+</article>
+
+<article class="anime">
+<h3>The Apothecary Diaries</h3>
+<p>Maomao usa seus conhecimentos para resolver mistérios no palácio imperial.</p>
+<button onclick="abrir('The Apothecary Diaries','Descubra os mistérios investigados por Maomao e sua relação com Jinshi.')">Ver detalhes</button>
+</article>
+
+</div>
+
+<section class="detalhes" id="detalhes">
+<h2 id="titulo"></h2>
+<p id="descricao"></p>
+<button onclick="fechar()">Fechar detalhes</button>
+</section>
+</main>
+
+<footer>NEBULA © 2026 — Seu universo geek.</footer>
+
+<script>
+function filtrar(){
+let busca=document.getElementById('pesquisa').value.toLowerCase();
+document.querySelectorAll('.anime').forEach(function(card){
+card.style.display=card.innerText.toLowerCase().includes(busca)?'block':'none';
+});
+}
+function abrir(nome,descricao){
+document.getElementById('titulo').innerText=nome;
+document.getElementById('descricao').innerText=descricao;
+document.getElementById('detalhes').style.display='block';
+document.getElementById('detalhes').scrollIntoView({behavior:'smooth'});
+}
+function fechar(){
+document.getElementById('detalhes').style.display='none';
+}
+</script>
+</body>
+</html>
