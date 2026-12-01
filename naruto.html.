@@ -1,0 +1,936 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Naruto | NEBULA</title>
+
+<style>
+* {
+  box-sizing: border-box;
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: #090914;
+  color: #f4f1ff;
+  font-family: Arial, Helvetica, sans-serif;
+  line-height: 1.7;
+}
+
+a {
+  color: #65c8ff;
+  text-decoration: none;
+}
+
+header {
+  padding: 25px 16px 40px;
+  background: linear-gradient(135deg, #17132d, #101b35, #24143c);
+  border-bottom: 1px solid #34334f;
+}
+
+.topbar {
+  max-width: 1100px;
+  margin: auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 15px;
+}
+
+.logo {
+  color: #9b7bff;
+  font-size: 22px;
+  font-weight: bold;
+  letter-spacing: 3px;
+}
+
+.back {
+  background: #17172a;
+  border: 1px solid #34334f;
+  border-radius: 20px;
+  padding: 8px 14px;
+  color: white;
+}
+
+.hero {
+  max-width: 1000px;
+  margin: 35px auto 0;
+  text-align: center;
+}
+
+.hero h1 {
+  font-size: clamp(35px, 8vw, 65px);
+  margin: 10px 0;
+}
+
+.hero h1 span {
+  color: #9b7bff;
+}
+
+.hero p {
+  max-width: 750px;
+  margin: auto;
+  color: #b7b4ce;
+}
+
+.tag {
+  display: inline-block;
+  padding: 5px 13px;
+  border-radius: 20px;
+  background: #292044;
+  color: #d4c6ff;
+  font-size: 12px;
+}
+
+nav {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  background: #10101df5;
+  border-bottom: 1px solid #34334f;
+  overflow-x: auto;
+}
+
+.nav-inner {
+  max-width: 1100px;
+  margin: auto;
+  display: flex;
+  gap: 8px;
+  padding: 10px;
+  white-space: nowrap;
+}
+
+nav a {
+  color: #b7b4ce;
+  padding: 7px 12px;
+  border-radius: 20px;
+  font-size: 13px;
+}
+
+nav a:hover {
+  background: #292044;
+  color: white;
+}
+
+main {
+  max-width: 1100px;
+  margin: auto;
+  padding: 20px 15px 60px;
+}
+
+section {
+  margin: 35px 0;
+  scroll-margin-top: 70px;
+}
+
+h2 {
+  color: #9b7bff;
+  font-size: 27px;
+  margin-bottom: 8px;
+}
+
+.intro {
+  color: #b7b4ce;
+  margin-top: 0;
+}
+
+.panel,
+.card {
+  background: #141426;
+  border: 1px solid #34334f;
+  border-radius: 17px;
+  padding: 20px;
+  margin: 15px 0;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 15px;
+}
+
+.card h3 {
+  color: #65c8ff;
+  margin-top: 0;
+}
+
+.card p {
+  color: #b7b4ce;
+  margin-bottom: 0;
+}
+
+.character-list {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.character {
+  display: flex;
+  gap: 16px;
+  align-items: flex-start;
+  background: #141426;
+  border: 1px solid #34334f;
+  border-radius: 17px;
+  padding: 15px;
+}
+
+.character img {
+  width: 115px;
+  height: 145px;
+  flex-shrink: 0;
+  object-fit: contain;
+  background: #202039;
+  border-radius: 12px;
+  border: 1px solid #44405f;
+}
+
+.character h3 {
+  color: #65c8ff;
+  margin: 0 0 4px;
+  font-size: 20px;
+}
+
+.character .role {
+  color: #9b7bff;
+  font-size: 13px;
+  margin: 0 0 8px;
+}
+
+.character p {
+  color: #b7b4ce;
+  margin: 0;
+}
+
+.badge {
+  display: inline-block;
+  background: #292044;
+  color: #d7caff;
+  border-radius: 20px;
+  padding: 3px 9px;
+  margin: 6px 4px 0 0;
+  font-size: 12px;
+}
+
+.timeline {
+  border-left: 2px solid #9b7bff;
+  padding-left: 20px;
+}
+
+.timeline-item {
+  position: relative;
+  margin: 20px 0;
+}
+
+.timeline-item::before {
+  content: "";
+  position: absolute;
+  left: -27px;
+  top: 8px;
+  width: 12px;
+  height: 12px;
+  background: #65c8ff;
+  border-radius: 50%;
+}
+
+.timeline-item h3 {
+  color: #65c8ff;
+  margin: 0;
+}
+
+.timeline-item p {
+  color: #b7b4ce;
+  margin: 5px 0 0;
+}
+
+.warning {
+  background: #292316;
+  border-left: 4px solid #e4b45b;
+  color: #f4d99c;
+  padding: 12px 16px;
+  border-radius: 8px;
+  font-size: 13px;
+}
+
+footer {
+  border-top: 1px solid #34334f;
+  text-align: center;
+  color: #b7b4ce;
+  padding: 25px 15px;
+  font-size: 13px;
+}
+
+footer strong {
+  color: #9b7bff;
+}
+
+@media (max-width: 600px) {
+  .character {
+    gap: 12px;
+    padding: 12px;
+  }
+
+  .character img {
+    width: 85px;
+    height: 115px;
+  }
+
+  .character h3 {
+    font-size: 17px;
+  }
+
+  .character p {
+    font-size: 13px;
+  }
+
+  h2 {
+    font-size: 23px;
+  }
+
+  .panel,
+  .card {
+    padding: 15px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="topbar">
+    <div class="logo">NEBULA</div>
+    <a class="back" href="index.html">← Voltar ao início</a>
+  </div>
+
+  <div class="hero">
+    <span class="tag">UNIVERSO ANIME</span>
+    <h1>NARUTO <span>SHIPPUDEN</span></h1>
+    <p>
+      Explore o mundo ninja, as vilas ocultas, os clãs,
+      as técnicas e os personagens que marcaram a história.
+    </p>
+  </div>
+</header>
+
+<nav>
+  <div class="nav-inner">
+    <a href="#inicio">Início</a>
+    <a href="#historia">História</a>
+    <a href="#mundo">Mundo ninja</a>
+    <a href="#vilas">Vilas</a>
+    <a href="#chakra">Chakra</a>
+    <a href="#clans">Clãs</a>
+    <a href="#personagens">Personagens</a>
+    <a href="#organizacoes">Organizações</a>
+    <a href="#linha">Linha do tempo</a>
+  </div>
+</nav>
+
+<main>
+
+<section id="inicio">
+  <h2>Bem-vindo ao mundo ninja</h2>
+  <p class="intro">
+    Uma história sobre perseverança, amizade, rivalidade,
+    perda, escolhas e a busca por reconhecimento.
+  </p>
+
+  <div class="panel">
+    <p>
+      O universo de Naruto acompanha ninjas que vivem em vilas
+      organizadas, treinam técnicas especiais e realizam missões.
+      Cada ninja possui habilidades próprias, mas seu caminho
+      também depende de esforço, experiência e companheiros.
+    </p>
+
+    <p>
+      Naruto Uzumaki é um jovem que deseja se tornar Hokage,
+      o líder de sua vila. Durante sua jornada, enfrenta inimigos,
+      descobre a verdade sobre seu passado e tenta construir
+      um mundo onde as pessoas não precisem viver presas ao ódio.
+    </p>
+  </div>
+
+  <div class="warning">
+    Atenção: esta página contém spoilers de Naruto e Naruto Shippuden.
+  </div>
+</section>
+
+<section id="historia">
+  <h2>A história de Naruto</h2>
+  <p class="intro">Do garoto rejeitado ao ninja reconhecido.</p>
+
+  <div class="panel">
+    <p>
+      Naruto Uzumaki cresceu na Vila Oculta da Folha sem conhecer
+      seus pais. Quando era bebê, a Raposa de Nove Caudas, Kurama,
+      foi selada dentro dele para impedir que destruísse a vila.
+    </p>
+
+    <p>
+      Por causa desse acontecimento, muitos moradores passaram
+      a temê-lo e evitá-lo. Naruto cresceu sentindo-se sozinho
+      e tentando chamar a atenção das pessoas.
+    </p>
+
+    <p>
+      Apesar das dificuldades, nunca abandonou seu sonho:
+      tornar-se Hokage e conquistar o respeito de todos.
+    </p>
+
+    <p>
+      Depois de se formar na Academia Ninja, Naruto entra para
+      a Equipe 7, ao lado de Sasuke Uchiha e Sakura Haruno,
+      sob a liderança de Kakashi Hatake.
+    </p>
+
+    <p>
+      Ao longo da história, enfrenta missões perigosas,
+      rivalidades, perdas e conflitos que colocam em questão
+      o significado de força, justiça e paz.
+    </p>
+  </div>
+</section>
+
+<section id="mundo">
+  <h2>O mundo ninja</h2>
+  <p class="intro">
+    Um mundo formado por países, vilas ocultas, clãs e organizações.
+  </p>
+
+  <div class="grid">
+    <div class="card">
+      <h3>Países</h3>
+      <p>
+        Grandes territórios possuem governos próprios.
+        Alguns contratam ninjas para proteger seus interesses
+        e realizar missões.
+      </p>
+    </div>
+
+    <div class="card">
+      <h3>Vilas ocultas</h3>
+      <p>
+        Centros de treinamento e organização dos ninjas.
+        Cada vila possui liderança, símbolos e tradições.
+      </p>
+    </div>
+
+    <div class="card">
+      <h3>Ninjas</h3>
+      <p>
+        Pessoas treinadas em combate, espionagem, estratégia,
+        técnicas especiais e missões.
+      </p>
+    </div>
+
+    <div class="card">
+      <h3>Missões</h3>
+      <p>
+        Podem envolver escolta, investigação, proteção,
+        captura, reconhecimento ou combate.
+      </p>
+    </div>
+  </div>
+</section>
+
+<section id="vilas">
+  <h2>As cinco grandes vilas</h2>
+  <p class="intro">
+    Cada uma está associada a um dos cinco grandes países shinobi.
+  </p>
+
+  <div class="grid">
+    <div class="card">
+      <h3>Konohagakure</h3>
+      <span class="badge">Vila da Folha</span>
+      <p>
+        Localizada no País do Fogo. É a vila de Naruto,
+        Sasuke, Sakura, Kakashi e muitos outros ninjas.
+      </p>
+    </div>
+
+    <div class="card">
+      <h3>Sunagakure</h3>
+      <span class="badge">Vila da Areia</span>
+      <p>
+        Localizada no País do Vento. É a vila de Gaara,
+        Temari e Kankuro.
+      </p>
+    </div>
+
+    <div class="card">
+      <h3>Kirigakure</h3>
+      <span class="badge">Vila da Névoa</span>
+      <p>
+        Localizada no País da Água. É conhecida por sua
+        história de conflitos e seus espadachins.
+      </p>
+    </div>
+
+    <div class="card">
+      <h3>Kumogakure</h3>
+      <span class="badge">Vila da Nuvem</span>
+      <p>
+        Localizada no País do Relâmpago. Possui ninjas
+        conhecidos por sua força e técnicas de relâmpago.
+      </p>
+    </div>
+
+    <div class="card">
+      <h3>Iwagakure</h3>
+      <span class="badge">Vila da Pedra</span>
+      <p>
+        Localizada no País da Terra. É conhecida por ninjas
+        especializados em técnicas de terra.
+      </p>
+    </div>
+  </div>
+</section>
+
+<section id="chakra">
+  <h2>Chakra e técnicas</h2>
+  <p class="intro">
+    Chakra é a energia utilizada para realizar muitas técnicas ninja.
+  </p>
+
+  <div class="grid">
+    <div class="card">
+      <h3>Ninjutsu</h3>
+      <p>
+        Técnicas que utilizam chakra para produzir efeitos
+        especiais, como ataques elementais e clones.
+      </p>
+    </div>
+
+    <div class="card">
+      <h3>Genjutsu</h3>
+      <p>
+        Técnicas que afetam os sentidos e a percepção
+        do alvo, criando ilusões.
+      </p>
+    </div>
+
+    <div class="card">
+      <h3>Taijutsu</h3>
+      <p>
+        Combate físico que utiliza golpes, movimentos,
+        velocidade e treinamento corporal.
+      </p>
+    </div>
+
+    <div class="card">
+      <h3>Kekkei Genkai</h3>
+      <p>
+        Habilidades especiais transmitidas por determinadas
+        linhagens, como Sharingan e Byakugan.
+      </p>
+    </div>
+
+    <div class="card">
+      <h3>Naturezas do chakra</h3>
+      <p>
+        As cinco naturezas básicas são Fogo, Vento,
+        Relâmpago, Terra e Água.
+      </p>
+    </div>
+
+    <div class="card">
+      <h3>Jinchūriki</h3>
+      <p>
+        Pessoas que possuem uma Besta com Cauda selada
+        dentro de si. Naruto é o jinchūriki de Kurama.
+      </p>
+    </div>
+  </div>
+</section>
+
+<section id="clans">
+  <h2>Clãs importantes</h2>
+
+  <div class="grid">
+    <div class="card">
+      <h3>Clã Uzumaki</h3>
+      <p>
+        Conhecido por sua vitalidade, resistência e
+        conhecimento em técnicas de selamento.
+      </p>
+    </div>
+
+    <div class="card">
+      <h3>Clã Uchiha</h3>
+      <p>
+        Um dos clãs mais conhecidos de Konoha.
+        Seus membros podem despertar o Sharingan.
+      </p>
+    </div>
+
+    <div class="card">
+      <h3>Clã Hyūga</h3>
+      <p>
+        Possui o Byakugan, uma habilidade ocular que
+        permite uma visão especial do sistema de chakra.
+      </p>
+    </div>
+
+    <div class="card">
+      <h3>Clã Nara</h3>
+      <p>
+        Conhecido por sua inteligência e técnicas
+        de manipulação das sombras.
+      </p>
+    </div>
+
+    <div class="card">
+      <h3>Clã Akimichi</h3>
+      <p>
+        Utiliza técnicas que alteram o tamanho e a
+        força do próprio corpo.
+      </p>
+    </div>
+
+    <div class="card">
+      <h3>Clã Aburame</h3>
+      <p>
+        Seus membros trabalham em parceria com insetos
+        especiais que vivem em seus corpos.
+      </p>
+    </div>
+  </div>
+</section>
+
+<section id="personagens">
+  <h2>Personagens principais</h2>
+  <p class="intro">
+    Cada personagem possui sua própria história,
+    habilidades e papel no mundo ninja.
+  </p>
+
+  <div class="character-list">
+
+    <article class="character">
+      <img src="https://naruto.fandom.com/wiki/Special:FilePath/Naruto_Uzumaki.png"
+           alt="Naruto Uzumaki"
+           onerror="this.onerror=null;this.src='https://placehold.co/300x400/202039/9b7bff?text=Naruto'">
+      <div>
+        <h3>Naruto Uzumaki</h3>
+        <p class="role">Ninja da Folha • Protagonista</p>
+        <p>
+          Um ninja determinado e impulsivo que sonha em se tornar
+          Hokage. É o jinchūriki de Kurama e possui uma enorme
+          capacidade de superar dificuldades e criar laços.
+        </p>
+        <span class="badge">Clã Uzumaki</span>
+        <span class="badge">Elemento Vento</span>
+        <span class="badge">Kurama</span>
+      </div>
+    </article>
+
+    <article class="character">
+      <img src="https://naruto.fandom.com/wiki/Special:FilePath/Sasuke_Uchiha.png"
+           alt="Sasuke Uchiha"
+           onerror="this.onerror=null;this.src='https://placehold.co/300x400/202039/9b7bff?text=Sasuke'">
+      <div>
+        <h3>Sasuke Uchiha</h3>
+        <p class="role">Ninja da Folha • Rival de Naruto</p>
+        <p>
+          Sobrevivente do clã Uchiha. Inicialmente busca vingança
+          contra seu irmão Itachi. É reservado, habilidoso e
+          possui o Sharingan.
+        </p>
+        <span class="badge">Clã Uchiha</span>
+        <span class="badge">Sharingan</span>
+      </div>
+    </article>
+
+    <article class="character">
+      <img src="https://naruto.fandom.com/wiki/Special:FilePath/Sakura_Haruno.png"
+           alt="Sakura Haruno"
+           onerror="this.onerror=null;this.src='https://placehold.co/300x400/202039/9b7bff?text=Sakura'">
+      <div>
+        <h3>Sakura Haruno</h3>
+        <p class="role">Ninja médica • Equipe 7</p>
+        <p>
+          Uma kunoichi inteligente que se torna uma excelente
+          ninja médica. Treina com Tsunade e desenvolve
+          grande força física e controle de chakra.
+        </p>
+        <span class="badge">Equipe 7</span>
+        <span class="badge">Ninja médica</span>
+      </div>
+    </article>
+
+    <article class="character">
+      <img src="https://naruto.fandom.com/wiki/Special:FilePath/Kakashi_Hatake.png"
+           alt="Kakashi Hatake"
+           onerror="this.onerror=null;this.src='https://placehold.co/300x400/202039/9b7bff?text=Kakashi'">
+      <div>
+        <h3>Kakashi Hatake</h3>
+        <p class="role">Jōnin • Professor da Equipe 7</p>
+        <p>
+          Conhecido como Ninja Copiador. É estrategista,
+          experiente e habilidoso. Foi mentor de Naruto,
+          Sasuke e Sakura.
+        </p>
+        <span class="badge">Sharingan</span>
+        <span class="badge">Jōnin</span>
+        <span class="badge">Sexto Hokage</span>
+      </div>
+    </article>
+
+    <article class="character">
+      <img src="https://naruto.fandom.com/wiki/Special:FilePath/Minato_Namikaze.png"
+           alt="Minato Namikaze"
+           onerror="this.onerror=null;this.src='https://placehold.co/300x400/202039/9b7bff?text=Minato'">
+      <div>
+        <h3>Minato Namikaze</h3>
+        <p class="role">Quarto Hokage • Pai de Naruto</p>
+        <p>
+          Conhecido como Relâmpago Amarelo de Konoha.
+          Foi um ninja extremamente rápido e sacrificou
+          sua vida para proteger a vila e seu filho.
+        </p>
+        <span class="badge">Quarto Hokage</span>
+        <span class="badge">Hiraishin</span>
+      </div>
+    </article>
+
+    <article class="character">
+      <img src="https://naruto.fandom.com/wiki/Special:FilePath/Jiraiya.png"
+           alt="Jiraiya"
+           onerror="this.onerror=null;this.src='https://placehold.co/300x400/202039/9b7bff?text=Jiraiya'">
+      <div>
+        <h3>Jiraiya</h3>
+        <p class="role">Sannin lendário • Mestre de Naruto</p>
+        <p>
+          Um dos três Sannin lendários. Treina Naruto,
+          ensina técnicas importantes e acredita que ele
+          pode trazer uma mudança ao mundo.
+        </p>
+        <span class="badge">Sannin</span>
+        <span class="badge">Modo Sábio</span>
+      </div>
+    </article>
+
+    <article class="character">
+      <img src="https://naruto.fandom.com/wiki/Special:FilePath/Tsunade.png"
+           alt="Tsunade"
+           onerror="this.onerror=null;this.src='https://placehold.co/300x400/202039/9b7bff?text=Tsunade'">
+      <div>
+        <h3>Tsunade</h3>
+        <p class="role">Quinta Hokage • Ninja médica</p>
+        <p>
+          Uma dos três Sannin lendários. É conhecida por
+          sua força física, habilidades médicas e liderança
+          durante um período difícil para Konoha.
+        </p>
+        <span class="badge">Quinta Hokage</span>
+        <span class="badge">Sannin</span>
+      </div>
+    </article>
+
+    <article class="character">
+      <img src="https://naruto.fandom.com/wiki/Special:FilePath/Itachi_Uchiha.png"
+           alt="Itachi Uchiha"
+           onerror="this.onerror=null;this.src='https://placehold.co/300x400/202039/9b7bff?text=Itachi'">
+      <div>
+        <h3>Itachi Uchiha</h3>
+        <p class="role">Ninja prodígio • Irmão de Sasuke</p>
+        <p>
+          Um shinobi extremamente talentoso cuja história
+          está ligada ao destino do clã Uchiha e a decisões
+          difíceis tomadas para evitar uma guerra.
+        </p>
+        <span class="badge">Clã Uchiha</span>
+        <span class="badge">Akatsuki</span>
+      </div>
+    </article>
+
+    <article class="character">
+      <img src="https://naruto.fandom.com/wiki/Special:FilePath/Gaara.png"
+           alt="Gaara"
+           onerror="this.onerror=null;this.src='https://placehold.co/300x400/202039/9b7bff?text=Gaara'">
+      <div>
+        <h3>Gaara</h3>
+        <p class="role">Kazekage • Vila da Areia</p>
+        <p>
+          Inicialmente marcado pela solidão e pelo medo,
+          Gaara passa por uma transformação profunda após
+          conhecer Naruto e se torna líder de sua vila.
+        </p>
+        <span class="badge">Kazekage</span>
+        <span class="badge">Areia</span>
+        <span class="badge">Shukaku</span>
+      </div>
+    </article>
+
+  </div>
+</section>
+
+<section id="organizacoes">
+  <h2>Organizações importantes</h2>
+
+  <div class="grid">
+    <div class="card">
+      <h3>Akatsuki</h3>
+      <p>
+        Organização formada por ninjas renegados.
+        Torna-se central na busca pelas Bestas com Cauda.
+      </p>
+    </div>
+
+    <div class="card">
+      <h3>ANBU</h3>
+      <p>
+        Unidade especial que realiza missões secretas,
+        espionagem e operações de alto risco.
+      </p>
+    </div>
+
+    <div class="card">
+      <h3>Equipe 7</h3>
+      <p>
+        Naruto, Sasuke e Sakura, liderados por Kakashi.
+        A equipe representa amizade, rivalidade e crescimento.
+      </p>
+    </div>
+
+    <div class="card">
+      <h3>Aliança Shinobi</h3>
+      <p>
+        União de forças ninja de diferentes vilas para
+        enfrentar uma ameaça ao mundo.
+      </p>
+    </div>
+  </div>
+</section>
+
+<section id="linha">
+  <h2>Linha do tempo</h2>
+  <p class="intro">Uma visão geral dos principais períodos.</p>
+
+  <div class="panel timeline">
+    <div class="timeline-item">
+      <h3>Infância de Naruto</h3>
+      <p>
+        Naruto cresce em Konoha, enfrenta a rejeição e começa
+        a sonhar em se tornar Hokage.
+      </p>
+    </div>
+
+    <div class="timeline-item">
+      <h3>Academia e Equipe 7</h3>
+      <p>
+        Naruto se forma como ninja e realiza missões
+        com Sasuke, Sakura e Kakashi.
+      </p>
+    </div>
+
+    <div class="timeline-item">
+      <h3>Exame Chūnin</h3>
+      <p>
+        Ninjas de diferentes vilas se reúnem para testar
+        suas habilidades. O evento se transforma em conflito.
+      </p>
+    </div>
+
+    <div class="timeline-item">
+      <h3>Treinamento e separação</h3>
+      <p>
+        Naruto parte para treinar com Jiraiya.
+        Sasuke segue seu próprio caminho em busca de poder.
+      </p>
+    </div>
+
+    <div class="timeline-item">
+      <h3>Naruto Shippuden</h3>
+      <p>
+        Naruto retorna mais experiente e enfrenta ameaças
+        maiores, incluindo a Akatsuki.
+      </p>
+    </div>
+
+    <div class="timeline-item">
+      <h3>Quarta Grande Guerra Ninja</h3>
+      <p>
+        As grandes vilas se unem em uma guerra que envolve
+        segredos do passado e o destino do mundo shinobi.
+      </p>
+    </div>
+
+    <div class="timeline-item">
+      <h3>O sonho de Hokage</h3>
+      <p>
+        Naruto continua seu caminho para ser reconhecido
+        e construir um futuro de paz.
+      </p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>Curiosidades</h2>
+
+  <div class="grid">
+    <div class="card">
+      <h3>O sonho de Naruto</h3>
+      <p>
+        Desde criança, Naruto deseja ser Hokage para
+        conquistar o reconhecimento da vila.
+      </p>
+    </div>
+
+    <div class="card">
+      <h3>O significado de Hokage</h3>
+      <p>
+        Hokage é o título do líder da Vila Oculta da Folha,
+        associado à ideia de “Sombra do Fogo”.
+      </p>
+    </div>
+
+    <div class="card">
+      <h3>O símbolo da Folha</h3>
+      <p>
+        O símbolo de Konoha aparece nas bandanas dos ninjas
+        da vila e representa sua aldeia.
+      </p>
+    </div>
+
+    <div class="card">
+      <h3>O tema central</h3>
+      <p>
+        A história destaca como os laços entre as pessoas
+        podem ajudar a superar a solidão e o ciclo de ódio.
+      </p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="panel">
+    <h2>Fim da página</h2>
+    <p>
+      Este é o guia inicial do universo Naruto no NEBULA.
+      Muitos outros personagens, clãs, técnicas e acontecimentos
+      podem ser acrescentados em futuras atualizações.
+    </p>
+    <a href="#inicio">↑ Voltar ao topo</a>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <strong>NEBULA</strong> — Biblioteca de universos e fandoms.
+  <br>
+  Naruto é uma obra de Masashi Kishimoto.
+  Este site é um projeto de fã, sem vínculo oficial.
+</footer>
+
+</body>
+</html>
