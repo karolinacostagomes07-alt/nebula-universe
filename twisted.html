@@ -1,0 +1,466 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Twisted Wonderland | NEBULA</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #100b1b;
+  color: #f4eaff;
+}
+
+header {
+  background: #211333;
+  padding: 22px 15px;
+  text-align: center;
+  border-bottom: 2px solid #7652a8;
+}
+
+header h1 {
+  color: #d7b8ff;
+  margin: 0;
+  font-size: 28px;
+}
+
+header p {
+  color: #c9b5df;
+}
+
+nav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  padding: 15px;
+  background: #170e25;
+}
+
+nav button {
+  background: #392253;
+  color: white;
+  border: 1px solid #8d6aba;
+  padding: 10px 13px;
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+nav button:hover {
+  background: #68449a;
+}
+
+main {
+  max-width: 950px;
+  margin: auto;
+  padding: 18px;
+}
+
+section {
+  display: none;
+}
+
+section.active {
+  display: block;
+}
+
+h2 {
+  color: #d7b8ff;
+}
+
+.card {
+  background: #211630;
+  border: 1px solid #493363;
+  border-radius: 14px;
+  padding: 16px;
+  margin: 12px 0;
+}
+
+.dorm-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+  gap: 12px;
+}
+
+.dorm-card {
+  background: #211630;
+  border: 1px solid #493363;
+  border-radius: 14px;
+  padding: 12px;
+  text-align: center;
+}
+
+.dorm-card img {
+  width: 85px;
+  height: 100px;
+  object-fit: contain;
+  display: block;
+  margin: auto;
+}
+
+.dorm-card button {
+  width: 100%;
+  background: #4b2d70;
+  color: white;
+  border: none;
+  border-radius: 9px;
+  padding: 10px;
+  margin-top: 8px;
+  cursor: pointer;
+}
+
+.character-list {
+  line-height: 1.9;
+}
+
+a {
+  color: #d7b8ff;
+}
+
+.back {
+  display: inline-block;
+  margin-top: 20px;
+  color: #d7b8ff;
+}
+
+footer {
+  text-align: center;
+  padding: 20px;
+  color: #a995bf;
+  font-size: 13px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>TWISTED WONDERLAND</h1>
+  <p>Bem-vindo ao Night Raven College</p>
+</header>
+
+<nav>
+  <button onclick="showPage('inicio')">Início</button>
+  <button onclick="showPage('informacoes')">Informações</button>
+  <button onclick="showPage('curiosidades')">Curiosidades</button>
+  <button onclick="showPage('fandom')">Fandom</button>
+  <button onclick="showPage('dormitorios')">Dormitórios</button>
+  <button onclick="showPage('historia')">História</button>
+  <button onclick="showPage('eventos')">Eventos</button>
+</nav>
+
+<main>
+
+<section id="inicio" class="active">
+  <div class="card">
+    <h2>Entre no mundo de Twisted Wonderland</h2>
+    <p>
+      Conheça os dormitórios, os estudantes, a história,
+      as curiosidades e os eventos desse universo mágico.
+    </p>
+    <button onclick="showPage('dormitorios')">
+      Explorar dormitórios
+    </button>
+  </div>
+</section>
+
+<section id="informacoes">
+  <h2>Informações</h2>
+  <div class="card">
+    <p>
+      Disney Twisted-Wonderland é um jogo de aventura e
+      RPG com história, personagens mágicos e batalhas.
+    </p>
+    <p>
+      A história acontece principalmente na Night Raven College,
+      uma escola de magia com sete dormitórios.
+    </p>
+    <p>
+      Os personagens e dormitórios são inspirados em figuras
+      e histórias clássicas da Disney, especialmente vilões.
+    </p>
+    <p>
+      O conceito original, a história principal e o design
+      dos personagens foram criados por Yana Toboso.
+    </p>
+  </div>
+</section>
+
+<section id="curiosidades">
+  <h2>Curiosidades</h2>
+
+  <div class="card">
+    <p>• Cada dormitório tem uma inspiração diferente.</p>
+    <p>• O Espelho das Trevas escolhe o dormitório dos estudantes.</p>
+    <p>• Os dormitórios representam características relacionadas
+    às figuras lendárias que os inspiraram.</p>
+    <p>• O jogo possui histórias principais, histórias de cartas
+    e conversas entre personagens.</p>
+    <p>• Grim acompanha o protagonista durante a história.</p>
+  </div>
+</section>
+
+<section id="fandom">
+  <h2>Sobre o fandom</h2>
+
+  <div class="card">
+    <p>
+      O fandom de Twisted Wonderland é formado por fãs que
+      gostam dos personagens, da história, da música,
+      dos dormitórios e da estética do jogo.
+    </p>
+    <p>
+      A comunidade costuma criar fanarts, fanfics, teorias,
+      cosplays, edits e personagens originais.
+    </p>
+    <p>
+      Como em qualquer fandom grande, existem opiniões
+      diferentes. É importante respeitar os outros fãs,
+      evitar brigas e marcar spoilers.
+    </p>
+  </div>
+</section>
+
+<section id="dormitorios">
+  <h2>Os sete dormitórios</h2>
+  <p>Escolha um dormitório para conhecer seus estudantes.</p>
+
+  <div class="dorm-grid">
+
+    <div class="dorm-card">
+      <img src="https://disneytwistedwonderland.com/assets/images/characters/heartslabyul_dormitory-archive.png?v=6/28/2023" alt="Emblema Heartslabyul">
+      <h3>Heartslabyul</h3>
+      <button onclick="showPage('heartslabyul')">Conhecer</button>
+    </div>
+
+    <div class="dorm-card">
+      <img src="https://disneytwistedwonderland.com/assets/images/characters/savanaclaw_dormitory-archive.png?v=6/28/2023" alt="Emblema Savanaclaw">
+      <h3>Savanaclaw</h3>
+      <button onclick="showPage('savanaclaw')">Conhecer</button>
+    </div>
+
+    <div class="dorm-card">
+      <img src="https://disneytwistedwonderland.com/assets/images/characters/octavinelle_dormitory-archive.png?v=6/28/2023" alt="Emblema Octavinelle">
+      <h3>Octavinelle</h3>
+      <button onclick="showPage('octavinelle')">Conhecer</button>
+    </div>
+
+    <div class="dorm-card">
+      <img src="https://disneytwistedwonderland.com/assets/images/characters/scarabia_dormitory-archive.png?v=6/28/2023" alt="Emblema Scarabia">
+      <h3>Scarabia</h3>
+      <button onclick="showPage('scarabia')">Conhecer</button>
+    </div>
+
+    <div class="dorm-card">
+      <img src="https://disneytwistedwonderland.com/assets/images/characters/pomefiore_dormitory-archive.png?v=6/28/2023" alt="Emblema Pomefiore">
+      <h3>Pomefiore</h3>
+      <button onclick="showPage('pomefiore')">Conhecer</button>
+    </div>
+
+    <div class="dorm-card">
+      <img src="https://disneytwistedwonderland.com/assets/images/characters/ignihyde_dormitory-archive.png?v=6/28/2023" alt="Emblema Ignihyde">
+      <h3>Ignihyde</h3>
+      <button onclick="showPage('ignihyde')">Conhecer</button>
+    </div>
+
+    <div class="dorm-card">
+      <img src="https://disneytwistedwonderland.com/assets/images/characters/diasomnia_dormitory-archive.png?v=6/28/2023" alt="Emblema Diasomnia">
+      <h3>Diasomnia</h3>
+      <button onclick="showPage('diasomnia')">Conhecer</button>
+    </div>
+
+  </div>
+</section>
+
+<section id="heartslabyul">
+  <h2>Heartslabyul</h2>
+  <div class="card">
+    <p>Inspirado na Rainha de Copas, de Alice no País das Maravilhas.</p>
+    <p>O dormitório valoriza regras, ordem e disciplina.</p>
+    <h3>Personagens</h3>
+    <p class="character-list">
+      Riddle Rosehearts<br>
+      Ace Trappola<br>
+      Deuce Spade<br>
+      Trey Clover<br>
+      Cater Diamond
+    </p>
+  </div>
+</section>
+
+<section id="savanaclaw">
+  <h2>Savanaclaw</h2>
+  <div class="card">
+    <p>Inspirado em O Rei Leão.</p>
+    <p>É associado à força, persistência e competição.</p>
+    <h3>Personagens</h3>
+    <p class="character-list">
+      Leona Kingscholar<br>
+      Ruggie Bucchi<br>
+      Jack Howl
+    </p>
+  </div>
+</section>
+
+<section id="octavinelle">
+  <h2>Octavinelle</h2>
+  <div class="card">
+    <p>Inspirado na Úrsula, de A Pequena Sereia.</p>
+    <p>O dormitório é conhecido por negócios, contratos e estratégia.</p>
+    <h3>Personagens</h3>
+    <p class="character-list">
+      Azul Ashengrotto<br>
+      Jade Leech<br>
+      Floyd Leech
+    </p>
+  </div>
+</section>
+
+<section id="scarabia">
+  <h2>Scarabia</h2>
+  <div class="card">
+    <p>Inspirado em Aladdin.</p>
+    <p>É associado à inteligência, hospitalidade e planejamento.</p>
+    <h3>Personagens</h3>
+    <p class="character-list">
+      Kalim Al-Asim<br>
+      Jamil Viper
+    </p>
+  </div>
+</section>
+
+<section id="pomefiore">
+  <h2>Pomefiore</h2>
+  <div class="card">
+    <p>Inspirado na Rainha Má, de Branca de Neve.</p>
+    <p>Valoriza beleza, disciplina e determinação.</p>
+    <h3>Personagens</h3>
+    <p class="character-list">
+      Vil Schoenheit<br>
+      Rook Hunt<br>
+      Epel Felmier
+    </p>
+  </div>
+</section>
+
+<section id="ignihyde">
+  <h2>Ignihyde</h2>
+  <div class="card">
+    <p>Inspirado em Hades, de Hércules.</p>
+    <p>É associado à tecnologia, estudo e dedicação.</p>
+    <h3>Personagens</h3>
+    <p class="character-list">
+      Idia Shroud<br>
+      Ortho Shroud
+    </p>
+  </div>
+</section>
+
+<section id="diasomnia">
+  <h2>Diasomnia</h2>
+  <div class="card">
+    <p>Inspirado na Fada das Trevas, de A Bela Adormecida.</p>
+    <p>É associado à nobreza, magia e tradição.</p>
+    <h3>Personagens</h3>
+    <p class="character-list">
+      Malleus Draconia<br>
+      Lilia Vanrouge<br>
+      Silver<br>
+      Sebek Zigvolt
+    </p>
+  </div>
+</section>
+
+<section id="historia">
+  <h2>História</h2>
+  <div class="card">
+    <p>
+      O protagonista é transportado para Twisted Wonderland
+      por meio de um espelho mágico.
+    </p>
+    <p>
+      Ele chega à Night Raven College, uma escola de magia,
+      e passa a procurar uma maneira de voltar para casa.
+    </p>
+    <p>
+      Durante essa jornada, conhece estudantes talentosos,
+      mas bastante problemáticos, e descobre os segredos
+      desse mundo.
+    </p>
+    <p>
+      <strong>Atenção:</strong> a história possui spoilers.
+      Leia os capítulos do jogo para conhecer os acontecimentos
+      completos de cada dormitório.
+    </p>
+  </div>
+</section>
+
+<section id="eventos">
+  <h2>Eventos do jogo</h2>
+
+  <div class="card">
+    <h3>Eventos de história</h3>
+    <p>
+      Histórias especiais com personagens, cenários e
+      acontecimentos próprios.
+    </p>
+
+    <h3>Eventos sazonais</h3>
+    <p>
+      Eventos temáticos de épocas do ano, festas e
+      celebrações especiais.
+    </p>
+
+    <h3>Eventos de aniversário</h3>
+    <p>
+      Conteúdos especiais relacionados aos aniversários
+      dos personagens.
+    </p>
+
+    <h3>Eventos de cartas</h3>
+    <p>
+      Algumas cartas possuem histórias individuais,
+      que ajudam a conhecer melhor os personagens.
+    </p>
+
+    <p>
+      Os eventos disponíveis podem variar conforme a
+      versão e o calendário do jogo.
+    </p>
+  </div>
+</section>
+
+<a class="back" href="index.html">← Voltar para o NEBULA</a>
+
+</main>
+
+<footer>
+  NEBULA • Página de fã, sem vínculo oficial com Disney ou Aniplex.
+</footer>
+
+<script>
+function showPage(pageId) {
+  const sections = document.querySelectorAll("main section");
+
+  sections.forEach(function(section) {
+    section.classList.remove("active");
+  });
+
+  const selectedPage = document.getElementById(pageId);
+
+  if (selectedPage) {
+    selectedPage.classList.add("active");
+    window.scrollTo(0, 0);
+  }
+}
+</script>
+
+</body>
+</html>
